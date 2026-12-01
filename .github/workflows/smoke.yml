@@ -34,6 +34,10 @@ jobs:
           grep -F 'set -- "$@" --dir "$QUAVEONE_SRC_DIR"' action.yml
           grep -F 'set -- "$@" --commit-sha "$QUAVEONE_PREVIEW_COMMIT_SHA"' action.yml
 
+      - name: Assert commit-sha reaches normal deploys
+        run: |
+          grep -E 'QUAVEONE_COMMIT_SHA: \$\{\{ inputs\.commit-sha \}\}' action.yml
+
       - name: Local deploy path reaches CLI
         id: local_deploy
         continue-on-error: true

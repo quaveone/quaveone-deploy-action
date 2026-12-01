@@ -48,7 +48,7 @@ inputs:
     required: false
     default: ""
   commit-sha:
-    description: 'Optional source commit SHA recorded in branch preview metadata'
+    description: 'Optional commit of the deployed code, forwarded to quaveone deploy and preview deploy (--commit-sha). Set it when the workflow checks out another ref than the one that triggered it.'
     required: false
     default: ""
   delete-on-pr-close:
@@ -82,6 +82,7 @@ runs:
     QUAVEONE_PREVIEW_TTL_HOURS: ${{ inputs.ttl-hours }}
     QUAVEONE_PREVIEW_IDLE_HOURS: ${{ inputs.idle-hours }}
     QUAVEONE_PREVIEW_COMMIT_SHA: ${{ inputs.commit-sha }}
+    QUAVEONE_COMMIT_SHA: ${{ inputs.commit-sha }}
     QUAVEONE_PREVIEW_DELETE_ON_PR_CLOSE: ${{ inputs.delete-on-pr-close }}
     QUAVEONE_PREVIEW_PREVENT_DESTROY: ${{ inputs.prevent-destroy }}
     QUAVEONE_API_CLI_URI: ${{ inputs.api-cli-uri }}

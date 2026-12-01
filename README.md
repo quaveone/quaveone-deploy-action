@@ -58,7 +58,7 @@ Set `preview: "true"` to run the single `quaveone preview deploy` command. It cr
 | `from` | Yes | Source env appEnvId, cliEnvName, or display name scoped to the app. |
 | `ttl-hours` | Yes | Absolute preview TTL in hours. |
 | `idle-hours` | No | Idle timeout in hours. |
-| `commit-sha` | No | Source commit SHA stored in the preview metadata. |
+| `commit-sha` | No | Commit of the deployed code, forwarded to `quaveone deploy` and `quaveone preview deploy` as `--commit-sha`. Set it when the workflow checks out a different ref than the one that triggered it (for example a tag from a workflow started on `main`). Without it the CLI reads the commit from git in `dir`. |
 | `prevent-destroy` | No | Create the preview with Prevent destroy enabled. |
 | `delete-on-pr-close` | No | On a closed pull request, call `quaveone preview delete --env`. `env` must be the exact CLI preview name printed by an earlier preview deployment; otherwise rely on the required TTL cleanup. |
 
